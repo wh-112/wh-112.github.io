@@ -1,0 +1,83 @@
+/* Studio WH112 site. System fonts only, no external requests. */
+:root {
+  --bg: #0e1621;
+  --bg2: #16212f;
+  --line: #2a3a4e;
+  --text: #e8eef5;
+  --muted: #b3c1d1;
+  --link: #8fd0ff;
+  --accent: #ffb347;
+  --accent-ink: #1d1300;
+  --radius: 14px;
+  --max: 1080px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Bengali", Arial, sans-serif;
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: #c3e6ff; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.skip { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+header.site { border-bottom: 1px solid var(--line); background: #0b121b; }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; }
+.brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: .04em; }
+.brand span { color: var(--accent); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+nav a { display: inline-block; padding: 8px 12px; min-height: 44px; line-height: 28px; color: var(--muted); text-decoration: none; border-radius: 10px; }
+nav a:hover { color: var(--text); background: var(--bg2); }
+nav a[aria-current="page"] { color: var(--text); background: var(--bg2); box-shadow: inset 0 -2px 0 var(--accent); }
+
+main { padding: 36px 0 56px; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.7rem); line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 1.45rem; margin: 40px 0 12px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 46em; }
+.muted { color: var(--muted); }
+.small { font-size: .92rem; }
+
+.btn { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 700; padding: 10px 18px; min-height: 44px; border-radius: 10px; text-decoration: none; }
+.btn:hover { background: #ffc673; color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--text); border: 2px solid var(--line); }
+.btn.ghost:hover { border-color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+
+.reel { margin: 24px 0 8px; background: #000; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.reel video { width: 100%; aspect-ratio: 16 / 9; }
+figcaption { color: var(--muted); font-size: .92rem; margin-top: 8px; }
+
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.card img { border-radius: 10px; }
+.tag { display: inline-block; font-size: .85rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin: 0 6px 8px 0; }
+.tag.dev { border-color: #6c5a2f; color: #ffd9a0; }
+.tag.live { border-color: #2f6c45; color: #a8f0c0; }
+
+.game { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 0 0 18px; }
+.game .shots { display: flex; gap: 10px; }
+.game .shots img { width: 50%; max-width: 200px; border-radius: 10px; }
+.game .shots.wide img { width: 100%; max-width: 520px; }
+@media (min-width: 760px) {
+  .game { grid-template-columns: 420px minmax(0, 1fr); align-items: start; }
+}
+
+ul.plain { padding-left: 1.1em; }
+ul.plain li { margin: 4px 0; }
+
+footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+footer.site .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 18px; padding-bottom: 28px; }
+footer.site a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+.game h2 { font-size: 1.3rem; margin: 0 0 8px; }
